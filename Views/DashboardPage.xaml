@@ -3,6 +3,7 @@
     x:Class="GhorSongsar.Views.DashboardPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:GhorSongsar.Controls"
     xmlns:vm="clr-namespace:GhorSongsar.ViewModels"
     x:DataType="vm:DashboardViewModel"
     Title="Dashboard">
@@ -45,6 +46,42 @@
                     </VerticalStackLayout>
                 </Border>
             </Grid>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Earn vs Spend" FontSize="16" FontAttributes="Bold" />
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20">
+                        <controls:PieChartView Grid.Column="0"
+                                               HeightRequest="150" WidthRequest="150"
+                                               Earnings="{Binding EarningsValue}"
+                                               Expenses="{Binding ExpensesValue}"
+                                               HoleColor="{AppThemeBinding Light={StaticResource CardBackground}, Dark={StaticResource Gray600}}"
+                                               VerticalOptions="Center" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="14" VerticalOptions="Center">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                <Border Grid.Column="0" BackgroundColor="{StaticResource Income}" StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 7" WidthRequest="14" HeightRequest="14"
+                                        VerticalOptions="Center" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="0">
+                                    <Label Text="Earn" FontSize="13" TextColor="{StaticResource Gray500}" />
+                                    <Label Text="{Binding EarningsTotal}" FontSize="18" FontAttributes="Bold"
+                                           TextColor="{StaticResource Income}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                <Border Grid.Column="0" BackgroundColor="{StaticResource Expense}" StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 7" WidthRequest="14" HeightRequest="14"
+                                        VerticalOptions="Center" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="0">
+                                    <Label Text="Spend" FontSize="13" TextColor="{StaticResource Gray500}" />
+                                    <Label Text="{Binding ExpensesTotal}" FontSize="18" FontAttributes="Bold"
+                                           TextColor="{StaticResource Expense}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
 
             <Grid ColumnDefinitions="*,12,*">
                 <Button Text="+ Add Earning" Command="{Binding AddCommand}" CommandParameter="earning"

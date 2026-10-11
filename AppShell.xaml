@@ -8,9 +8,9 @@
     Title="GhorSongsar">
 
     <TabBar>
-        <ShellContent Title="Dashboard" Route="dashboard" ContentTemplate="{DataTemplate views:DashboardPage}" />
-        <ShellContent Title="History" Route="history" ContentTemplate="{DataTemplate views:HistoryPage}" />
-        <ShellContent Title="Add" Route="add" ContentTemplate="{DataTemplate views:AddEntryPage}" />
+        <ShellContent Title="Dashboard" Route="dashboard" Icon="dashboard.png" ContentTemplate="{DataTemplate views:DashboardPage}" />
+        <ShellContent Title="History" Route="history" Icon="history.png" ContentTemplate="{DataTemplate views:HistoryPage}" />
+        <ShellContent Title="Add" Route="add" Icon="add.png" ContentTemplate="{DataTemplate views:AddEntryPage}" />
     </TabBar>
 
 </Shell>

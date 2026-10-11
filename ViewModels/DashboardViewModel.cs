@@ -34,6 +34,12 @@ public partial class DashboardViewModel : ObservableObject
     private string balance = Money.Format(0);
 
     [ObservableProperty]
+    private double earningsValue;
+
+    [ObservableProperty]
+    private double expensesValue;
+
+    [ObservableProperty]
     private bool isEmpty = true;
 
     [ObservableProperty]
@@ -55,6 +61,8 @@ public partial class DashboardViewModel : ObservableObject
 
             EarningsTotal = Money.Format(earnings);
             ExpensesTotal = Money.Format(expenses);
+            EarningsValue = (double)earnings;
+            ExpensesValue = (double)expenses;
             Balance = Money.Format(earnings - expenses);
             HasEntries = entries.Count > 0;
             IsEmpty = entries.Count == 0;

@@ -27,6 +27,9 @@
                     <Label Text="Current Balance" TextColor="White" FontSize="14" HorizontalOptions="Center" />
                     <Label Text="{Binding Balance}" TextColor="White" FontSize="34" FontAttributes="Bold"
                            HorizontalOptions="Center" />
+                    <Label Text="{Binding CarriedForwardLabel}" TextColor="White" Opacity="0.85"
+                           FontSize="12" HorizontalOptions="Center"
+                           IsVisible="{Binding HasCarriedForward}" />
                 </VerticalStackLayout>
             </Border>
 

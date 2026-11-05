@@ -34,6 +34,12 @@ public partial class DashboardViewModel : ObservableObject
     private string balance = Money.Format(0);
 
     [ObservableProperty]
+    private string carriedForwardLabel = string.Empty;
+
+    [ObservableProperty]
+    private bool hasCarriedForward;
+
+    [ObservableProperty]
     private double earningsValue;
 
     [ObservableProperty]
@@ -58,12 +64,15 @@ public partial class DashboardViewModel : ObservableObject
             var entries = await _database.GetTransactionsAsync(from, to);
             var earnings = entries.Where(e => e.Type == TransactionType.Earning).Sum(e => e.Amount);
             var expenses = entries.Where(e => e.Type == TransactionType.Expense).Sum(e => e.Amount);
+            var opening = await _database.GetOpeningBalanceAsync(from);
 
             EarningsTotal = Money.Format(earnings);
             ExpensesTotal = Money.Format(expenses);
             EarningsValue = (double)earnings;
             ExpensesValue = (double)expenses;
-            Balance = Money.Format(earnings - expenses);
+            CarriedForwardLabel = $"Includes {Money.Format(opening)} carried from {from.AddMonths(-1):MMMM}";
+            HasCarriedForward = opening != 0;
+            Balance = Money.Format(opening + earnings - expenses);
             HasEntries = entries.Count > 0;
             IsEmpty = entries.Count == 0;
 

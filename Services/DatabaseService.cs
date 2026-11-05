@@ -71,6 +71,18 @@ public class DatabaseService
             .ToListAsync();
     }
 
+    // Net of every earning and expense recorded before the given month start.
+    // This is the amount left over from earlier months that carries into this one.
+    public async Task<decimal> GetOpeningBalanceAsync(DateTime monthStart)
+    {
+        var db = await GetConnectionAsync();
+        var earlier = await db.Table<Transaction>()
+            .Where(t => t.Date < monthStart)
+            .ToListAsync();
+
+        return earlier.Sum(t => t.Type == TransactionType.Earning ? t.Amount : -t.Amount);
+    }
+
     public async Task<List<Transaction>> GetRecentAsync(int count)
     {
         var db = await GetConnectionAsync();

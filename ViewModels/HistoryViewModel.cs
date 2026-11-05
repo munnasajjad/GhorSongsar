@@ -34,7 +34,18 @@ public partial class HistoryViewModel : ObservableObject
     private string balance = Money.Format(0);
 
     [ObservableProperty]
+    private string openingBalance = Money.Format(0);
+
+    [ObservableProperty]
+    private string openingBalanceLabel = string.Empty;
+
+    [ObservableProperty]
+    private bool hasOpeningBalance;
+
+    [ObservableProperty]
     private bool isEmpty = true;
+
+    private decimal _openingBalanceValue;
 
     public async Task LoadAsync()
     {
@@ -45,6 +56,11 @@ public partial class HistoryViewModel : ObservableObject
             var from = MonthStart;
             var to = from.AddMonths(1);
             var entries = await _database.GetTransactionsAsync(from, to);
+            _openingBalanceValue = await _database.GetOpeningBalanceAsync(from);
+
+            OpeningBalance = Money.Format(_openingBalanceValue);
+            OpeningBalanceLabel = $"Carried forward from {from.AddMonths(-1):MMMM}";
+            HasOpeningBalance = _openingBalanceValue != 0;
 
             Entries.Clear();
             foreach (var transaction in entries)
@@ -65,7 +81,7 @@ public partial class HistoryViewModel : ObservableObject
 
         EarningsTotal = Money.Format(earnings);
         ExpensesTotal = Money.Format(expenses);
-        Balance = Money.Format(earnings - expenses);
+        Balance = Money.Format(_openingBalanceValue + earnings - expenses);
         IsEmpty = Entries.Count == 0;
         await Task.CompletedTask;
     }

@@ -7,7 +7,7 @@
     x:DataType="vm:HistoryViewModel"
     Title="History">
 
-    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16" RowSpacing="10">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*" Padding="16" RowSpacing="10">
 
         <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto">
             <Button Text="‹" Command="{Binding PreviousMonthCommand}"
@@ -20,7 +20,17 @@
                     BackgroundColor="Transparent" TextColor="{StaticResource Primary}" />
         </Grid>
 
-        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,*,Auto,*">
+        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="12,8"
+                IsVisible="{Binding HasOpeningBalance}">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Label Text="{Binding OpeningBalanceLabel}" FontSize="12"
+                       TextColor="{StaticResource Gray500}" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding OpeningBalance}" FontSize="14" FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto,*,Auto,*">
             <VerticalStackLayout Spacing="2">
                 <Label Text="Earned" FontSize="12" TextColor="{StaticResource Income}" HorizontalTextAlignment="Center" />
                 <Label Text="{Binding EarningsTotal}" FontSize="16" FontAttributes="Bold"
@@ -40,11 +50,11 @@
             </VerticalStackLayout>
         </Grid>
 
-        <Label Grid.Row="2" Text="No entries for this month."
+        <Label Grid.Row="3" Text="No entries for this month."
                TextColor="{StaticResource Gray500}" HorizontalTextAlignment="Center" Margin="0,12,0,0"
                IsVisible="{Binding IsEmpty}" />
 
-        <CollectionView Grid.Row="3" ItemsSource="{Binding Entries}" SelectionMode="None">
+        <CollectionView Grid.Row="4" ItemsSource="{Binding Entries}" SelectionMode="None">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:TransactionItem">
                     <Border Style="{StaticResource Card}" Margin="0,0,0,8">

@@ -16,6 +16,14 @@ public partial class DashboardPage : ContentPage
 
         if (Content is ScrollView scroll && scroll.Content is VerticalStackLayout layout)
         {
+            var versionLabel = new Label
+            {
+                Text = $"Version {AppInfo.Current.VersionString} (build {AppInfo.Current.BuildString}) - backup ready",
+                FontSize = 12,
+                TextColor = Colors.Gray,
+                HorizontalTextAlignment = TextAlignment.Center,
+                Margin = new Thickness(4, 0, 4, 0)
+            };
             var backupButton = new Button
             {
                 Text = "Backup data (save to Google Drive)",
@@ -24,6 +32,7 @@ public partial class DashboardPage : ContentPage
             };
             // Insert near top so it's impossible to miss.
             layout.Children.Insert(1, backupButton);
+            layout.Children.Insert(1, versionLabel);
         }
     }
 

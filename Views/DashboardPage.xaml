@@ -9,7 +9,7 @@
     Title="Dashboard">
 
     <ContentPage.ToolbarItems>
-        <ToolbarItem Text="Backup" Command="{Binding BackupCommand}" Order="Primary" Priority="0" />
+        <!--<ToolbarItem Text="Backup" Command="{Binding BackupCommand}" Order="Primary" Priority="0" />-->
         <ToolbarItem Text="Log out" Command="{Binding LogoutCommand}" Order="Secondary" Priority="1" />
     </ContentPage.ToolbarItems>
 
@@ -21,12 +21,12 @@
                     <Label Text="This Month" FontSize="14" TextColor="{StaticResource Gray500}" />
                     <Label Text="{Binding MonthLabel}" FontSize="26" FontAttributes="Bold" />
                 </VerticalStackLayout>
-                <Button Grid.Column="1" Text="Backup" Command="{Binding BackupCommand}"
+                <!--<Button Grid.Column="1" Text="Backup" Command="{Binding BackupCommand}"
                         BackgroundColor="Transparent" TextColor="{StaticResource Primary}"
                         FontSize="12" Padding="8,4" MinimumHeightRequest="32" VerticalOptions="Start" />
                 <Button Grid.Column="2" Text="Log out" Command="{Binding LogoutCommand}"
                         BackgroundColor="Transparent" TextColor="{StaticResource Gray500}"
-                        FontSize="12" Padding="8,4" MinimumHeightRequest="32" VerticalOptions="Start" />
+                        FontSize="12" Padding="8,4" MinimumHeightRequest="32" VerticalOptions="Start" />-->
             </Grid>
 
             <Border BackgroundColor="{StaticResource Primary}" StrokeThickness="0"

@@ -1,4 +1,4 @@
-using GhorSongsar.ViewModels;
+﻿using GhorSongsar.ViewModels;
 
 namespace GhorSongsar.Views;
 
@@ -11,6 +11,20 @@ public partial class DashboardPage : ContentPage
         InitializeComponent();
         _viewModel = MauiProgram.Services.GetRequiredService<DashboardViewModel>();
         BindingContext = _viewModel;
+
+        ToolbarItems.Add(new ToolbarItem("Backup", null, async () => await _viewModel.BackupCommand.ExecuteAsync(null)));
+
+        if (Content is ScrollView scroll && scroll.Content is VerticalStackLayout layout)
+        {
+            var backupButton = new Button
+            {
+                Text = "Backup data (save to Google Drive)",
+                Command = _viewModel.BackupCommand,
+                Margin = new Thickness(4, 0, 4, 0)
+            };
+            // Insert near top so it's impossible to miss.
+            layout.Children.Insert(1, backupButton);
+        }
     }
 
     protected override void OnAppearing()

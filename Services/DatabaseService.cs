@@ -1,4 +1,4 @@
-using GhorSongsar.Models;
+﻿using GhorSongsar.Models;
 using SQLite;
 
 namespace GhorSongsar.Services;
@@ -91,5 +91,33 @@ public class DatabaseService
             .ThenByDescending(t => t.Id)
             .Take(count)
             .ToListAsync();
+    }
+
+    public async Task<List<Transaction>> GetAllTransactionsAsync()
+    {
+        var db = await GetConnectionAsync();
+        return await db.Table<Transaction>()
+            .OrderByDescending(t => t.Date)
+            .ThenByDescending(t => t.Id)
+            .ToListAsync();
+    }
+
+    public async Task RestoreAsync(BackupData data)
+    {
+        if (data.Account is null)
+            throw new InvalidOperationException("Backup does not contain an account.");
+
+        var db = await GetConnectionAsync();
+        await db.RunInTransactionAsync(conn =>
+        {
+            conn.DeleteAll<Transaction>();
+            conn.DeleteAll<Account>();
+            conn.InsertOrReplace(data.Account);
+            foreach (var t in data.Transactions)
+            {
+                // keep IDs stable by inserting the record as-is
+                conn.Insert(t);
+            }
+        });
     }
 }

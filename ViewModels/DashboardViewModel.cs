@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
@@ -12,11 +12,13 @@ public partial class DashboardViewModel : ObservableObject
 {
     private readonly DatabaseService _database;
     private readonly AuthService _auth;
+    private readonly BackupService _backup;
 
-    public DashboardViewModel(DatabaseService database, AuthService auth)
+    public DashboardViewModel(DatabaseService database, AuthService auth, BackupService backup)
     {
         _database = database;
         _auth = auth;
+        _backup = backup;
     }
 
     public ObservableCollection<TransactionItem> Recent { get; } = new();
@@ -96,6 +98,39 @@ public partial class DashboardViewModel : ObservableObject
             WeakReferenceMessenger.Default.Send(new TransactionEditRequest(null, TransactionType.Expense));
 
         _ = Shell.Current.GoToAsync("//add");
+    }
+
+    [RelayCommand]
+    private async Task BackupAsync()
+    {
+        var page = Application.Current?.Windows.FirstOrDefault()?.Page;
+        try
+        {
+            var path = await _backup.ExportAsync();
+            if (page is null)
+                return;
+
+            var share = await page.DisplayAlertAsync(
+                "Backup created",
+                "A backup file was created. Save it to Google Drive (or anywhere safe) so you can restore it on a new phone.",
+                "Save / Share",
+                "Close");
+
+            if (share)
+            {
+                await Share.Default.RequestAsync(new ShareFileRequest
+                {
+                    Title = "GhorSongsar backup",
+                    File = new ShareFile(path)
+                });
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(ex);
+            if (page is not null)
+                await page.DisplayAlertAsync("Backup failed", "Could not create the backup file. Please try again.", "OK");
+        }
     }
 
     [RelayCommand]

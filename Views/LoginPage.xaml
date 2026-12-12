@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="GhorSongsar.Views.LoginPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -11,7 +11,7 @@
         <VerticalStackLayout Padding="28" Spacing="12" VerticalOptions="Center">
 
             <Label Text="Ghor Songsar" Style="{StaticResource Headline}" FontSize="38" FontAttributes="Bold" />
-            <Label Text="ঘর সংসার • Family Budget" FontSize="16" TextColor="{StaticResource Primary}"
+            <Label Text="Family Budget" FontSize="16" TextColor="{StaticResource Primary}"
                    HorizontalOptions="Center" Margin="0,0,0,16" />
 
             <Border Style="{StaticResource Card}">
@@ -41,6 +41,17 @@
                            FontSize="12" TextColor="{StaticResource Gray500}"
                            HorizontalTextAlignment="Center" IsVisible="{Binding IsSetupMode}" />
 
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}" IsVisible="{Binding IsSetupMode}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Moving to a new phone?" FontSize="16" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                    <Label Text="If you have a GhorSongsar backup file (from Google Drive or anywhere), restore it here instead of creating a new account."
+                           FontSize="12" TextColor="{StaticResource Gray500}" HorizontalTextAlignment="Center" />
+                    <Button Text="Restore from backup file" Command="{Binding RestoreBackupCommand}"
+                            BackgroundColor="Transparent" TextColor="{StaticResource Primary}" BorderColor="{StaticResource Primary}"
+                            BorderWidth="1" />
                 </VerticalStackLayout>
             </Border>
 

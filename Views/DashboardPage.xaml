@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="GhorSongsar.Views.DashboardPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -8,15 +8,23 @@
     x:DataType="vm:DashboardViewModel"
     Title="Dashboard">
 
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Backup" Command="{Binding BackupCommand}" Order="Primary" Priority="0" />
+        <ToolbarItem Text="Log out" Command="{Binding LogoutCommand}" Order="Secondary" Priority="1" />
+    </ContentPage.ToolbarItems>
+
     <ScrollView>
         <VerticalStackLayout Padding="16" Spacing="12">
 
-            <Grid ColumnDefinitions="*,Auto" Margin="4,4,4,0">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="4" Margin="4,4,4,0">
                 <VerticalStackLayout Spacing="0">
                     <Label Text="This Month" FontSize="14" TextColor="{StaticResource Gray500}" />
                     <Label Text="{Binding MonthLabel}" FontSize="26" FontAttributes="Bold" />
                 </VerticalStackLayout>
-                <Button Grid.Column="1" Text="Log out" Command="{Binding LogoutCommand}"
+                <Button Grid.Column="1" Text="Backup" Command="{Binding BackupCommand}"
+                        BackgroundColor="Transparent" TextColor="{StaticResource Primary}"
+                        FontSize="12" Padding="8,4" MinimumHeightRequest="32" VerticalOptions="Start" />
+                <Button Grid.Column="2" Text="Log out" Command="{Binding LogoutCommand}"
                         BackgroundColor="Transparent" TextColor="{StaticResource Gray500}"
                         FontSize="12" Padding="8,4" MinimumHeightRequest="32" VerticalOptions="Start" />
             </Grid>
@@ -89,9 +97,18 @@
             <Grid ColumnDefinitions="*,12,*">
                 <Button Text="+ Add Earning" Command="{Binding AddCommand}" CommandParameter="earning"
                         BackgroundColor="{StaticResource Income}" />
-                <Button Grid.Column="2" Text="− Add Expense" Command="{Binding AddCommand}" CommandParameter="expense"
+                <Button Grid.Column="2" Text="- Add Expense" Command="{Binding AddCommand}" CommandParameter="expense"
                         BackgroundColor="{StaticResource Expense}" />
             </Grid>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Backup your data" FontSize="16" FontAttributes="Bold" />
+                    <Label Text="Save a backup file to Google Drive so you can restore it on a new phone."
+                           FontSize="12" TextColor="{StaticResource Gray500}" />
+                    <Button Text="Backup to file (Google Drive)" Command="{Binding BackupCommand}" />
+                </VerticalStackLayout>
+            </Border>
 
             <Label Text="Recent" FontSize="16" FontAttributes="Bold" Margin="4,8,4,0" />
 
